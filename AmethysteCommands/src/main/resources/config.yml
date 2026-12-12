@@ -1,0 +1,89 @@
+# ============================================================
+# AmethysteCommands - configuration
+# ============================================================
+
+messages:
+  commande-bloquee: "&c✘ &fTu n'as pas accès à cette commande."
+  rechargement: "&a✔ &fConfiguration rechargée."
+  aucune-permission: "&c✘ &fPermission insuffisante."
+
+# Les OP ignorent la whitelist.
+op-ignore-whitelist: true
+
+# Commandes toujours autorisées pour tout le monde,
+# même si aucune permission ne les couvre.
+commandes-libres: []
+
+# Permission -> commandes qu'elle autorise (sans le slash).
+# Une commande peut apparaître dans plusieurs permissions.
+# Mets "*" pour autoriser toutes les commandes.
+commandes:
+  joueur.base:
+    - spawn
+    - msg
+    - tell
+    - r
+    - rang
+    - monrang
+    - ah
+    - cf
+  staff.moderation:
+    - ban
+    - tempban
+    - unban
+    - mute
+    - tempmute
+    - unmute
+    - warn
+    - unwarn
+    - kick
+    - banlist
+    - history
+  staff.outils:
+    - vanish
+    - freeze
+    - invsee
+    - ecsee
+    - tp
+    - teleport
+  admin.tout:
+    - "*"
+
+# Team -> permissions accordées.
+# "everyone" s'applique à tous les joueurs, quelle que soit leur team.
+# Une team peut hériter d'une autre avec "inherits".
+groupes:
+  everyone:
+    permissions:
+      - joueur.base
+
+  guide:
+    permissions:
+      - staff.moderation
+
+  staff:
+    inherits:
+      - guide
+    permissions:
+      - staff.outils
+
+  srmod:
+    inherits:
+      - staff
+    permissions: []
+
+  admin:
+    permissions:
+      - staff.moderation
+      - staff.outils
+
+  sradmin:
+    inherits:
+      - admin
+    permissions: []
+
+  # Exemple : une team technique de tab avec les mêmes droits que staff.
+  tab_ab:
+    inherits:
+      - staff
+    permissions: []

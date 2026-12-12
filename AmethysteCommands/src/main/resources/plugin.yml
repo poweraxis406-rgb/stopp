@@ -1,0 +1,20 @@
+name: AmethysteCommands
+version: 1.0.0
+main: fr.amethyste.commands.AmethysteCommands
+api-version: '1.21'
+author: Axis
+description: Permissions par team et whitelist de commandes pour AmethysteSMP
+
+commands:
+  acmd:
+    description: Gestion du plugin AmethysteCommands
+    usage: /acmd <reload|info [joueur]>
+    permission: amethystecommands.admin
+
+permissions:
+  amethystecommands.admin:
+    description: Recharger et inspecter le plugin
+    default: op
+  amethystecommands.bypass:
+    description: Ignore totalement la whitelist de commandes
+    default: op
